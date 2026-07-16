@@ -1,0 +1,49 @@
+/* Restrict class scanning to our source dirs — the default heuristic walks
+   into node_modules/binary files here (no git repo at this level) and emits
+   corrupted utilities that break the CSS parser. */
+@import "tailwindcss" source(none);
+@source "../app";
+@source "../components";
+@source "../lib";
+
+/*
+ * Nabil's Café — design tokens
+ * Warm brown/amber palette pulled from the reference art:
+ * wooden shelves, warm pendant light, cream mugs, espresso darks.
+ */
+@theme {
+  --color-cafe-50: #fff8f0;
+  --color-cafe-100: #f7ead9;
+  --color-cafe-200: #ecd6b8;
+  --color-cafe-300: #ddbb90;
+  --color-cafe-400: #c99a66;
+  --color-cafe-500: #ad7a45;
+  --color-cafe-600: #8d5e32;
+  --color-cafe-700: #6d4626;
+  --color-cafe-800: #4e311c;
+  --color-cafe-900: #351f12;
+
+  --color-cream: #fff5e9;
+  --color-espresso: #2b1b12;
+  --color-amber-glow: #f6b756;
+
+  --font-display: var(--font-display);
+}
+
+/* thin scrollbars-free suggestion rows */
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-cafe-50);
+  color: var(--color-espresso);
+}
